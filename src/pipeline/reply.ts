@@ -652,6 +652,10 @@ export class ReplyPipeline {
           : {}),
       };
       let systemPrompt = this.personas.buildSystemPrompt(promptParams);
+      // ====== 告诉模型，现在几点了 ======
+      const now = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+      systemPrompt = `【系统真实时间：${now}】\n` + systemPrompt;
+      // ====== 结束 ======
       if (explicitStickerRequest && turn.config.sticker.enabled) {
         this.log.info({scope,candidates:stickerCandidates.length,maxPerReply:turn.config.sticker.maxPerReply}, '收到明确表情包请求');
         if (stickerCandidates.length && turn.config.sticker.maxPerReply > 0)
